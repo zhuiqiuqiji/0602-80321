@@ -151,7 +151,7 @@ export const useGameStore = defineStore('game', () => {
     const hole = currentHole.value
     if (!hole) return
     
-    hole.drillProgress += dt * 1000 / GAME_CONFIG.drillDuration
+    hole.drillProgress += dt * 100 / (GAME_CONFIG.drillDuration / 1000)
     
     if (Math.random() < 0.3) {
       addIceParticle(hole.x, hole.y)
@@ -202,7 +202,7 @@ export const useGameStore = defineStore('game', () => {
         fishing.value.biteProgress = 0
       }
     } else {
-      fishing.value.biteProgress += dt * 0.8
+      fishing.value.biteProgress += dt * 100 / 2
       
       if (fishing.value.biteProgress >= 100) {
         startReeling()
@@ -380,6 +380,12 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
+  const updateGameTime = (dt: number) => {
+    if (gameState.value !== 'menu' && gameState.value !== 'game_over') {
+      gameTime.value += dt
+    }
+  }
+
   const backToMenu = () => {
     gameState.value = 'menu'
   }
@@ -419,6 +425,7 @@ export const useGameStore = defineStore('game', () => {
     updateParticles,
     spawnSnow,
     setKey,
+    updateGameTime,
     backToMenu,
     restartGame
   }

@@ -30,6 +30,7 @@ const gameLoop = (timestamp: number) => {
   gameStore.updateFishing(dt)
   gameStore.updateReeling(dt)
   gameStore.updateParticles(dt)
+  gameStore.updateGameTime(dt)
   gameStore.spawnSnow()
 
   render()
