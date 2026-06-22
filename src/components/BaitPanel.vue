@@ -1,10 +1,13 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useGameStore } from '@/stores/gameStore'
 import { storeToRefs } from 'pinia'
 import { Package } from 'lucide-vue-next'
 
 const gameStore = useGameStore()
-const { baits, selectedBaitId } = storeToRefs(gameStore)
+const { equipment, selectedBaitId } = storeToRefs(gameStore)
+
+const baits = computed(() => equipment.value.baits)
 
 const selectBait = (baitId: string) => {
   gameStore.selectBait(baitId)

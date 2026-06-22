@@ -1,48 +1,4 @@
-import type { Bait, Rod, GameConfig } from '@/types/game'
-
-export const BAITS: Bait[] = [
-  {
-    id: 'worm',
-    name: '蚯蚓',
-    icon: '🐛',
-    biteSpeedBonus: 0,
-    rareFishBonus: 0,
-    count: 20
-  },
-  {
-    id: 'maggot',
-    name: '蛆虫',
-    icon: '🪱',
-    biteSpeedBonus: 0.2,
-    rareFishBonus: 0,
-    count: 15
-  },
-  {
-    id: 'minnow',
-    name: '小鱼饵',
-    icon: '🐟',
-    biteSpeedBonus: 0.1,
-    rareFishBonus: 0.2,
-    count: 10
-  },
-  {
-    id: 'spinner',
-    name: '路亚假饵',
-    icon: '✨',
-    biteSpeedBonus: -0.1,
-    rareFishBonus: 0.4,
-    count: 5
-  }
-]
-
-export const RODS: Rod[] = [
-  {
-    id: 'basic',
-    name: '基础鱼竿',
-    maxTension: 100,
-    reelSpeed: 1
-  }
-]
+import type { GameConfig } from '@/types/game'
 
 export const GAME_CONFIG: GameConfig = {
   canvasWidth: 960,

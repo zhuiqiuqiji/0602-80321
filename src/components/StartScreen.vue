@@ -2,15 +2,23 @@
 import { ref } from 'vue'
 import { useGameStore } from '@/stores/gameStore'
 import { storeToRefs } from 'pinia'
-import { Play, Trophy, Info, Fish } from 'lucide-vue-next'
+import { Play, Trophy, Info, MapPin, ShoppingCart, Trophy as TrophyIcon } from 'lucide-vue-next'
+
+const emit = defineEmits<{
+  mapSelect: []
+}>()
 
 const gameStore = useGameStore()
-const { highScore } = storeToRefs(gameStore)
+const { highScore, player } = storeToRefs(gameStore)
 
 const showTutorial = ref(false)
 
 const startGame = () => {
   gameStore.startGame()
+}
+
+const openMapSelect = () => {
+  emit('mapSelect')
 }
 </script>
 
@@ -25,6 +33,17 @@ const startGame = () => {
         <p class="game-subtitle">Ice Fishing Simulator</p>
       </div>
 
+      <div class="player-info-bar" v-if="player.level > 1 || player.money > 0">
+        <div class="info-item">
+          <span class="info-label">等级</span>
+          <span class="info-value">Lv.{{ player.level }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">金币</span>
+          <span class="info-value">💰 {{ player.money.toLocaleString() }}</span>
+        </div>
+      </div>
+
       <div class="high-score" v-if="highScore > 0">
         <Trophy :size="20" />
         <span>最高分: {{ highScore.toLocaleString() }}</span>
@@ -33,7 +52,12 @@ const startGame = () => {
       <div class="menu-buttons">
         <button class="menu-btn start-btn" @click="startGame">
           <Play :size="24" />
-          <span>开始游戏</span>
+          <span>快速开始</span>
+        </button>
+
+        <button class="menu-btn map-btn" @click="openMapSelect">
+          <MapPin :size="20" />
+          <span>选择地图</span>
         </button>
 
         <button class="menu-btn tutorial-btn" @click="showTutorial = true">
@@ -214,6 +238,47 @@ const startGame = () => {
 .start-btn:hover {
   transform: translateY(-3px) scale(1.05);
   box-shadow: 0 12px 35px rgba(67, 233, 123, 0.5);
+}
+
+.player-info-bar {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.info-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 4px;
+}
+
+.info-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+}
+
+.map-btn {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: white;
+  box-shadow: 0 8px 25px rgba(79, 172, 254, 0.4);
+}
+
+.map-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 35px rgba(79, 172, 254, 0.5);
 }
 
 .tutorial-btn {
